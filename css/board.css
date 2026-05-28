@@ -1,0 +1,941 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css?family=Idiqlat:400|Freehand:400|Inria+Sans:400");
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  height:100%;
+}
+
+body{
+  background:black;
+  display:flex;
+  justify-content:center;
+  overflow-x:auto;
+}
+
+a{
+  text-decoration:none;
+}
+
+.board{
+  position:relative;
+  width:1291px;
+  min-width:1291px;
+  min-height:3818px;
+  overflow:hidden;
+}
+
+.jean-img{
+  position:absolute;
+  top:2769px;
+  left:700px;
+  width:591px;
+  height:658px;
+}
+
+.periodico-img{
+  position:absolute;
+  top:1996px;
+  left:0;
+  width:709px;
+  height:475px;
+  z-index:0;
+}
+
+.pedazo-animation{
+  position:absolute;
+  top:723px;
+  left:617px;
+  width:659px;
+  height:430px;
+  object-fit:cover;
+  z-index:15;
+}
+
+.pedazo-editorial{
+  position:absolute;
+  top:2292px;
+  left:624px;
+  width:621px;
+  height:432px;
+  object-fit:cover;
+  z-index:20;
+}
+
+.pedazo-train{
+  position:absolute;
+  top:1392px;
+  left:41px;
+  width:659px;
+  height:430px;
+  object-fit:cover;
+  z-index:30;
+}
+
+.board-fondo{
+  position:absolute;
+  top:246px;
+  left:328px;
+  width:645px;
+  height:252px;
+  z-index:1;
+}
+
+.mano-img{
+  position:absolute;
+  top:143px;
+  left:874px;
+  width:417px;
+  height:499px;
+  object-fit:cover;
+}
+
+.lupa-img{
+  position:absolute;
+  top:76px;
+  left:0;
+  width:526px;
+  height:487px;
+}
+
+.rayo-img{
+  position:absolute;
+  top:505px;
+  left:517px;
+  width:423px;
+  height:288px;
+}
+
+.caja-animation,
+.caja-editorial,
+.caja-train,
+.caja-logos{
+  position:absolute;
+  border-radius:30px;
+}
+
+.caja-animation{
+  top:754px;
+  left:42px;
+  width:1199px;
+  height:580px;
+  background-color:#008cdb59;
+}
+
+.caja-editorial{
+  top:2314px;
+  left:46px;
+  width:1175px;
+  height:766px;
+  background-color:#008cdb59;
+  z-index:1;
+}
+
+.caja-train{
+  position:absolute;
+  top:1423px;
+  left:42px;
+  width:1199px;
+  height:580px;
+  background-color:#ffd34059;
+  border-radius:30px;
+  z-index:1;
+}
+
+.caja-logos{
+  top:3363px;
+  left:46px;
+  width:1199px;
+  height:400px;
+  background-color:#ffd34059;
+}
+
+.logo-amarillo,
+.logo-blanco{
+  position:absolute;
+  top:0;
+  width:136px;
+  font-family:"Freehand", Helvetica;
+  font-size:128px;
+  font-weight:400;
+}
+
+.logo-amarillo{
+  left:109px;
+  color:#ffbc24;
+}
+
+.logo-blanco{
+  left:117px;
+  color:white;
+}
+
+.menu-nav{
+  position:absolute;
+  top:63px;
+  left:499px;
+  display:flex;
+  gap:20px;
+  z-index:100;
+}
+
+.boton-menu{
+  padding:10px 22px;
+  border-radius:50px;
+  background:linear-gradient(#20448c, #086cb4);
+  color:white;
+  font-family:"Inria Sans", Helvetica;
+  font-size:32px;
+  transition:0.3s;
+}
+
+.boton-menu:hover{
+  background:#ffd340;
+  color:black;
+  transform:scale(1.08);
+}
+
+.boton-menu.active{
+  background:#ffd340;
+  color:black;
+}
+
+.titulo-board{
+  position:absolute;
+  top:280px;
+  left:406px;
+  width:480px;
+  font-family:"Idiqlat", Helvetica;
+  font-size:128px;
+  font-weight:400;
+  color:#20448c;
+  z-index:5;
+}
+
+.subtitulo-creative{
+  position:absolute;
+  top:378px;
+  left:700px;
+  font-family:"Inria Sans", Helvetica;
+  font-size:48px;
+  color:#ffbc24;
+  z-index:5;
+}
+
+.barra-animation,
+.barra-logos,
+.barra-editorial{
+  position:absolute;
+  height:127px;
+  background:linear-gradient(#20448c, #086cb4);
+}
+
+.barra-animation{
+  top:563px;
+  left:0;
+  width:598px;
+  border-radius:0 100px 100px 0;
+}
+
+.barra-editorial{
+  top:2120px;
+  left:709px;
+  width:598px;
+  border-radius:100px 0 0 100px;
+}
+
+.barra-logos{
+  top:3199px;
+  left:0;
+  width:375px;
+  border-radius:0 100px 100px 0;
+}
+
+.titulo-animation,
+.titulo-editorial,
+.titulo-logos{
+  position:absolute;
+  width:703px;
+  font-family:"Idiqlat", Helvetica;
+  font-size:96px;
+  color:white;
+}
+
+.titulo-animation{
+  top:580px;
+  left:42px;
+}
+
+.titulo-editorial{
+  top:2140px;
+  left:755px;
+}
+
+.titulo-logos{
+  top:3210px;
+  left:42px;
+}
+
+.circo-principal{
+  position:absolute;
+  top:792px;
+  left:81px;
+  width:555px;
+  height:303px;
+  background-image:url("../img/Circo.png");
+  background-size:100% 100%;
+  transition:0.3s ease;
+  cursor:pointer;
+}
+
+.titulo-circus{
+  position:absolute;
+  top:862px;
+  left:704px;
+  color:#086cb4;
+  font-family:"Idiqlat", Helvetica;
+  font-size:64px;
+  z-index:20;
+}
+
+.cinema4d-circus{
+  position:absolute;
+  top:859px;
+  left:1073px;
+  width:89px;
+  height:85px;
+  z-index:30;
+}
+
+.texto-circus{
+  position:absolute;
+  top:976px;
+  left:707px;
+  width:445px;
+  font-family:"Inria Sans", Helvetica;
+  font-size:20px;
+  color:black;
+  z-index:20;
+}
+
+.circo-img-2,
+.circo-img-3,
+.circo-img-4,
+.circo-img-5{
+  position:absolute;
+  transition:0.3s ease;
+  cursor:pointer;
+}
+
+.circo-img-2{
+  top:1151px;
+  left:649px;
+  width:268px;
+  height:147px;
+}
+
+.circo-img-3{
+  top:1151px;
+  left:928px;
+  width:267px;
+  height:146px;
+}
+
+.circo-img-4{
+  top:1147px;
+  left:81px;
+  width:278px;
+  height:150px;
+}
+
+.circo-img-5{
+  top:1150px;
+  left:368px;
+  width:269px;
+  height:147px;
+}
+
+.tren-principal{
+  position:absolute;
+  top:1450px;
+  left:660px;
+  width:522px;
+  height:325px;
+  background-image:url("../img/Tren.png");
+  background-size:cover;
+  background-position:center;
+  z-index:40;
+  transition:0.3s ease;
+  cursor:pointer;
+}
+
+.titulo-train{
+  position:absolute;
+  top:1531px;
+  left:132px;
+  color:#ffbc24;
+  font-family:"Idiqlat", Helvetica;
+  font-size:64px;
+  z-index:50;
+}
+
+.cinema4d-train{
+  position:absolute;
+  top:1542px;
+  left:490px;
+  width:89px;
+  height:85px;
+  z-index:60;
+}
+
+.texto-train{
+  position:absolute;
+  top:1645px;
+  left:132px;
+  width:445px;
+  font-family:"Inria Sans", Helvetica;
+  font-size:20px;
+  color:black;
+  z-index:50;
+}
+
+.tren-img-2,
+.tren-img-3,
+.tren-img-4{
+  position:absolute;
+  z-index:40;
+  transition:0.3s ease;
+  cursor:pointer;
+}
+
+.tren-img-2{
+  top:1820px;
+  left:89px;
+  width:363px;
+  height:167px;
+}
+
+.tren-img-3{
+  top:1820px;
+  left:473px;
+  width:349px;
+  height:167px;
+}
+
+.tren-img-4{
+  top:1820px;
+  left:844px;
+  width:338px;
+  height:167px;
+}
+
+.cinta-img{
+  position:absolute;
+  top:1360px;
+  left:1071px;
+  width:220px;
+  height:180px;
+  object-fit:cover;
+  z-index:60;
+}
+
+.titulo-folder{
+  position:absolute;
+  top:2430px;
+  left:696px;
+  color:#086cb4;
+  font-family:"Idiqlat", Helvetica;
+  font-size:64px;
+  z-index:20;
+}
+
+.indesign-img{
+  position:absolute;
+  top:2430px;
+  left:1056px;
+  width:89px;
+  height:85px;
+  z-index:30;
+}
+
+.texto-folder{
+  position:absolute;
+  top:2549px;
+  left:696px;
+  width:445px;
+  font-family:"Inria Sans", Helvetica;
+  font-size:20px;
+  color:black;
+  z-index:20;
+}
+
+.revista-1,
+.revista-2,
+.revista-3,
+.revista-4,
+.revista-5,
+.revista-6{
+  position:absolute;
+  width:254px;
+  height:334px;
+  background-size:100% 100%;
+  z-index:20;
+  transition:0.3s ease;
+  cursor:pointer;
+}
+
+.revista-1{
+  top:2345px;
+  left:74px;
+  background-image:url("../img/Revista 1.png");
+}
+
+.revista-2{
+  top:2345px;
+  left:349px;
+  background-image:url("../img/Revista 2.png");
+}
+
+.revista-3{
+  top:2718px;
+  left:74px;
+  background-image:url("../img/Revista 3.png");
+}
+
+.revista-4{
+  top:2718px;
+  left:349px;
+  background-image:url("../img/Revista 4.png");
+}
+
+.revista-5{
+  top:2718px;
+  left:656px;
+  background-image:url("../img/Revista 5.png");
+}
+
+.revista-6{
+  top:2718px;
+  left:928px;
+  background-image:url("../img/Revista 6.png");
+}
+
+.logo-agencia,
+.logo-jazz,
+.logo-animationfestival{
+  position:absolute;
+  background-size:cover;
+  background-position:center;
+  transition:0.3s ease;
+  cursor:pointer;
+}
+
+.logo-agencia{
+  top:3399px;
+  left:105px;
+  width:270px;
+  height:289px;
+  background-image:url("../img/Logo 1.png");
+}
+
+.logo-jazz{
+  top:3399px;
+  left:452px;
+  width:312px;
+  height:292px;
+  background-image:url("../img/Logo 2.png");
+}
+
+.logo-animationfestival{
+  top:3398px;
+  left:841px;
+  width:361px;
+  height:290px;
+  background-image:url("../img/Logo 3.png");
+}
+
+.texto-agencia,
+.texto-jazz,
+.texto-animationfestival{
+  position:absolute;
+  font-family:"Inria Sans", Helvetica;
+  font-size:40px;
+  color:white;
+}
+
+.texto-agencia{
+  top:3688px;
+  left:169px;
+}
+
+.texto-jazz{
+  top:3691px;
+  left:502px;
+}
+
+.texto-animationfestival{
+  top:3688px;
+  left:841px;
+}
+
+.circo-principal:hover,
+.circo-img-2:hover,
+.circo-img-3:hover,
+.circo-img-4:hover,
+.circo-img-5:hover,
+.tren-principal:hover,
+.tren-img-2:hover,
+.tren-img-3:hover,
+.tren-img-4:hover,
+.revista-1:hover,
+.revista-2:hover,
+.revista-3:hover,
+.revista-4:hover,
+.revista-5:hover,
+.revista-6:hover,
+.logo-agencia:hover,
+.logo-jazz:hover,
+.logo-animationfestival:hover{
+  transform:scale(1.08);
+}
+
+@media(max-width: 1100px){
+
+  body{
+    display: block;
+    overflow-x: hidden;
+    background: #000;
+  }
+
+  .board{
+    width: 100%;
+    min-width: 100%;
+    min-height: auto;
+    overflow: visible;
+    padding-bottom: 80px;
+  }
+
+  .jean-img,
+  .periodico-img,
+  .pedazo-editorial,
+  .pedazo-train,
+  .mano-img,
+  .lupa-img,
+  .rayo-img,
+  .cinta-img,
+  .barra-animation,
+  .barra-editorial,
+  .barra-logos,
+  .caja-animation,
+  .caja-train,
+  .caja-editorial,
+  .caja-logos{
+    display: none;
+  }
+
+  .logo-amarillo,
+  .logo-blanco{
+    position: absolute;
+    top: 10px;
+    font-size: 90px;
+  }
+
+  .logo-amarillo{
+    left: 25px;
+  }
+
+  .logo-blanco{
+    left: 31px;
+  }
+
+  .menu-nav{
+    position: relative;
+    top: 120px;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .boton-menu{
+    font-size: 22px;
+    padding: 10px 18px;
+    border-radius: 50px;
+  }
+
+  .board-fondo{
+    display: none;
+  }
+
+  .pedazo-animation{
+    display: block;
+    position: absolute;
+    top: 130px;
+    left: 50%;
+    width: 90%;
+    height: auto;
+    transform: translateX(-50%);
+    opacity: 0.9;
+    z-index: 1;
+  }
+
+  .titulo-board{
+    position: relative;
+    top: 170px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 90px;
+    color: #20448c;
+    z-index: 10;
+  }
+
+  .subtitulo-creative{
+    position: relative;
+    top: 160px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    z-index: 10;
+  }
+
+  .titulo-animation,
+  .titulo-editorial,
+  .titulo-logos{
+    position: relative;
+    top: 260px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 52px;
+    color: white;
+    margin-top: 70px;
+    z-index: 20;
+  }
+
+  .titulo-circus,
+  .titulo-train,
+  .titulo-folder{
+    position: relative;
+    top: 250px;
+    left: auto;
+    text-align: center;
+    font-size: 50px;
+    margin-top: 35px;
+    z-index: 20;
+  }
+
+  .circo-principal,
+  .tren-principal{
+    position: relative;
+    top: 250px;
+    left: auto;
+    width: 90%;
+    max-width: 520px;
+    height: 280px;
+    margin: 20px auto;
+    background-size: cover;
+    background-position: center;
+    z-index: 20;
+  }
+
+  .cinema4d-circus,
+  .cinema4d-train,
+  .indesign-img{
+    position: relative;
+    top: 250px;
+    left: auto;
+    width: 70px;
+    height: 70px;
+    display: block;
+    margin: 15px auto;
+    z-index: 20;
+  }
+
+  .texto-circus,
+  .texto-train,
+  .texto-folder{
+    position: relative;
+    top: 250px;
+    left: auto;
+    width: 90%;
+    max-width: 520px;
+    margin: 15px auto 30px;
+    text-align: center;
+    font-size: 18px;
+    color: white;
+    z-index: 20;
+  }
+
+  .circo-img-2,
+  .circo-img-3,
+  .circo-img-4,
+  .circo-img-5,
+  .tren-img-2,
+  .tren-img-3,
+  .tren-img-4{
+    position: relative;
+    top: 250px;
+    left: auto;
+    width: 90%;
+    max-width: 380px;
+    height: auto;
+    display: block;
+    margin: 18px auto;
+    z-index: 20;
+  }
+
+  .revista-1,
+  .revista-2,
+  .revista-3,
+  .revista-4,
+  .revista-5,
+  .revista-6{
+    position: relative;
+    top: 250px;
+    left: auto;
+    width: 230px;
+    height: 300px;
+    display: block;
+    margin: 20px auto;
+    background-size: cover;
+    background-position: center;
+    z-index: 20;
+  }
+
+  .logo-agencia,
+  .logo-jazz,
+  .logo-animationfestival{
+    position: relative;
+    top: 250px;
+    left: auto;
+    width: 260px;
+    height: 260px;
+    margin: 25px auto 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 20;
+  }
+
+  .texto-agencia,
+  .texto-jazz,
+  .texto-animationfestival{
+    position: relative;
+    top: 250px;
+    left: auto;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 35px;
+    color: white;
+    z-index: 20;
+  }
+}
+
+@media(max-width: 600px){
+
+  .logo-amarillo{
+  left: 50%;
+  transform: translateX(-55%);
+}
+
+.logo-blanco{
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+  .menu-nav{
+    top: 100px;
+  }
+
+  .boton-menu{
+    font-size: 17px;
+    padding: 8px 14px;
+  }
+
+  .pedazo-animation{
+    top: 130px;
+    width: 110%;
+  }
+
+  .titulo-board{
+    top: 155px;
+    font-size: 62px;
+  }
+
+  .subtitulo-creative{
+    top: 150px;
+    font-size: 28px;
+  }
+
+  .titulo-animation,
+  .titulo-editorial,
+  .titulo-logos{
+    top: 230px;
+    font-size: 40px;
+  }
+
+  .titulo-circus,
+  .titulo-train,
+  .titulo-folder,
+  .circo-principal,
+  .tren-principal,
+  .cinema4d-circus,
+  .cinema4d-train,
+  .indesign-img,
+  .texto-circus,
+  .texto-train,
+  .texto-folder,
+  .circo-img-2,
+  .circo-img-3,
+  .circo-img-4,
+  .circo-img-5,
+  .tren-img-2,
+  .tren-img-3,
+  .tren-img-4,
+  .revista-1,
+  .revista-2,
+  .revista-3,
+  .revista-4,
+  .revista-5,
+  .revista-6,
+  .logo-agencia,
+  .logo-jazz,
+  .logo-animationfestival,
+  .texto-agencia,
+  .texto-jazz,
+  .texto-animationfestival{
+    top: 220px;
+  }
+
+  .titulo-circus,
+  .titulo-train,
+  .titulo-folder{
+    font-size: 40px;
+  }
+
+  .circo-principal,
+  .tren-principal{
+    height: 210px;
+  }
+  
+  .revista-1,
+  .revista-2,
+  .revista-3,
+  .revista-4,
+  .revista-5,
+  .revista-6{
+    width: 210px;
+    height: 280px;
+  }
+}

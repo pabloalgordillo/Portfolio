@@ -1,0 +1,511 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css?family=Idiqlat:400|Freehand:400|Inria+Sans:400");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  font-family: "Inria Sans", Helvetica, sans-serif;
+}
+
+.portfolio {
+  width: 1280px;
+  min-height: 1341px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.recuadro-superior,
+.recuadro-inferior {
+  position: absolute;
+}
+
+.recuadro-superior {
+  top: 210px;
+  left: 0;
+  width: 265px;
+}
+
+.recuadro-inferior {
+  top: 946px;
+  left: 100px;
+  width: 540px;
+}
+
+.mancha-principal {
+  position: absolute;
+  top: 63px;
+  left: 509px;
+  width: 752px;
+  height: 612px;
+  object-fit: cover;
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+.mancha-principal:hover {
+  transform: scale(1.03);
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 100px;
+  right: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.logo-pg {
+  position: relative;
+  width: 160px;
+  height: 150px;
+  font-family: "Freehand", cursive;
+  font-size: 128px;
+}
+
+.logo-pg span {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.logo-pg span:first-child {
+  color: #ffbc24;
+}
+
+.logo-pg span:last-child {
+  left: 7px;
+  color: white;
+}
+
+.menu {
+  margin-top: 63px;
+  display: flex;
+  gap: 22px;
+}
+
+.menu a {
+  padding: 11px 18px;
+  border-radius: 50px;
+  color: white;
+  font-size: 32px;
+  text-decoration: none;
+  background: linear-gradient(180deg, #20448c 0%, #086cb4 100%);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.menu a:hover,
+.menu a.activo {
+  color: #000;
+  background: #ffbc24;
+  transform: scale(1.1);
+}
+
+.titulo-portfolio {
+  position: absolute;
+  top: 229px;
+  left: 433px;
+  color: white;
+}
+
+.titulo-portfolio h1 {
+  font-family: "Idiqlat", Helvetica, sans-serif;
+  font-size: 128px;
+  font-weight: 400;
+}
+
+.titulo-portfolio h2 {
+  margin-top: 5px;
+  color: #ffbc24;
+  font-size: 48px;
+  font-weight: 400;
+}
+
+.fecha {
+  position: absolute;
+  top: 163px;
+  left: 648px;
+  color: #ffbc24;
+  font-size: 48px;
+}
+
+.info-personal {
+  position: absolute;
+  top: 607px;
+  left: 100px;
+  color: white;
+}
+
+.saludo {
+  color: #ffbc24;
+  font-size: 32px;
+}
+
+.info-personal h3,
+.sobre-mi h3,
+.software-skills h3 {
+  font-family: "Idiqlat", Helvetica, sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: relative;
+  z-index: 5;
+}
+
+.info-personal h3 {
+  margin-left: 226px;
+  margin-top: -32px;
+}
+
+.foto-principal-circular {
+  position: absolute;
+  top: 210px;
+  left: 0;
+  width: 308px;
+  height: 309px;
+  background-image: url("../img/Foto\ principal.png");
+  background-size: cover;
+  background-position: center;
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+.foto-principal-circular:hover {
+  transform: scale(1.05);
+}
+
+.foto-secundaria-circular {
+  margin-top: 40px;
+  width: 541px;
+  height: 552px;
+  background-image: url("../img/Foto secundaria.png");
+  background-size: cover;
+  background-position: center;
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+.foto-secundaria-circular:hover {
+  transform: scale(1.05);
+}
+
+.sobre-mi {
+  position: absolute;
+  top: 618px;
+  left: 758px;
+  width: 467px;
+  color: white;
+}
+
+.sobre-mi p {
+  margin-top: 35px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.software-skills {
+  position: absolute;
+  top: 961px;
+  left: 758px;
+  width: 420px;
+  color: white;
+}
+
+.programas {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(4, 89px);
+  gap: 20px;
+}
+
+.programas img {
+  width: 89px;
+  height: 85px;
+  object-fit: cover;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.programas img:hover {
+  transform: scale(1.15);
+}
+
+.linea-about,
+.linea-skills {
+  position: absolute;
+  background: #ffbc24;
+  background-blend-mode: exclusion;
+  z-index: 1;
+}
+
+.linea-about {
+  top: 852px;
+  left: 890px;
+  width: 44px;
+  height: 262px;
+  border-radius: 22px / 131px;
+  transform: rotate(-93.7deg);
+}
+
+.linea-skills {
+  top: 571px;
+  left: 835px;
+  width: 33px;
+  height: 142px;
+  border-radius: 17px / 71px;
+  transform: rotate(-96.42deg);
+}
+
+.carpeta-decoracion {
+  position: absolute;
+  top: 846px;
+  left: 1179px;
+  width: 101px;
+  height: 454px;
+}
+
+.reloj-decoracion {
+  position: absolute;
+  top: 396px;
+  left: 935px;
+  width: 197px;
+  height: 306px;
+  object-fit: cover;
+}
+
+.dedo-decoracion {
+  position: absolute;
+  top: 972px;
+  left: 0;
+  width: 205px;
+  height: 369px;
+  object-fit: cover;
+}
+
+.hoja-decoracion {
+  position: absolute;
+  top: 639px;
+  left: 49px;
+  width: 195px;
+  height: 218px;
+}
+
+@media (max-width: 1100px){
+
+  .portfolio{
+    width: 100%;
+    min-height: auto;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+  }
+
+  .header{
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-pg{
+    font-size: 95px;
+    width: 120px;
+    height: 110px;
+  }
+
+  .menu{
+    margin-top: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .menu a{
+    font-size: 22px;
+    padding: 10px 18px;
+  }
+
+  .mancha-principal{
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  height: auto;
+  opacity: 0.9;
+}
+
+  .titulo-portfolio{
+    position: relative;
+    top: 0;
+    left: 0;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .titulo-portfolio h1{
+    font-size: 70px;
+  }
+
+  .titulo-portfolio h2{
+    font-size: 32px;
+  }
+
+  .fecha{
+    position: relative;
+    top: 0;
+    left: 0;
+    font-size: 32px;
+    margin-top: 10px;
+  }
+
+  .foto-principal-circular{
+    display: none;
+  }
+
+  .info-personal{
+    position: relative;
+    top: 0;
+    left: 0;
+    padding: 40px 20px 0;
+    text-align: center;
+  }
+
+  .info-personal h3{
+    margin: 10px 0 0;
+  }
+
+  .foto-secundaria-circular{
+    width: 320px;
+    height: 330px;
+    margin: 30px auto 0;
+  }
+
+  .sobre-mi{
+    position: relative;
+    top: 0;
+    left: 0;
+    width: auto;
+    padding: 50px 30px 0;
+    text-align: center;
+  }
+
+  .sobre-mi p{
+    font-size: 18px;
+  }
+
+  .software-skills{
+    position: relative;
+    top: 0;
+    left: 0;
+    width: auto;
+    padding: 50px 30px 0;
+    text-align: center;
+  }
+
+  .programas{
+    grid-template-columns: repeat(4, 70px);
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .programas img{
+    width: 70px;
+    height: 70px;
+  }
+
+.recuadro-superior,
+.recuadro-inferior{
+  display: none;
+}
+
+.linea-about{
+  width: 28px;
+  height: 180px;
+  top: 760px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  opacity: 0.8;
+}
+
+.linea-skills{
+  width: 24px;
+  height: 120px;
+  top: 1080px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  opacity: 0.8;
+}
+
+.carpeta-decoracion{
+  width: 70px;
+  height: auto;
+  top: auto;
+  bottom: 120px;
+  right: 10px;
+  left: auto;
+  opacity: 0.5;
+}
+
+.reloj-decoracion{
+  width: 120px;
+  height: auto;
+  top: 320px;
+  right: 20px;
+  left: auto;
+  opacity: 0.5;
+}
+
+.dedo-decoracion{
+  width: 120px;
+  height: auto;
+  bottom: 0;
+  left: -20px;
+  top: auto;
+  opacity: 0.5;
+}
+
+.hoja-decoracion{
+  width: 110px;
+  height: auto;
+  top: 620px;
+  left: -20px;
+  opacity: 0.5;
+}
+}
+
+@media (max-width: 600px){
+
+  .titulo-portfolio h1{
+    font-size: 48px;
+  }
+
+  .titulo-portfolio h2,
+  .fecha{
+    font-size: 24px;
+  }
+
+  .menu a{
+    font-size: 18px;
+    padding: 8px 14px;
+  }
+
+  .foto-secundaria-circular{
+    width: 260px;
+    height: 270px;
+  }
+
+  .programas{
+    grid-template-columns: repeat(2, 75px);
+  }
+}
